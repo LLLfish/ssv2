@@ -1,5 +1,9 @@
 # SSv2 · Say v2 与 See Format
 
+## 简介
+Saysee，面对图像鉴伪检测任务。基于 https://arxiv.org/abs/2611.22650v2 进行不完全复现。
+我们尊重原作者的成果，并对他们的视觉骨干理解、真实参考工作表示认可
+
 **当前版本支持 PE 和 MoE 的 Say v2 评分、八来源 Format 校正与独立留出回放。** Type、Content、统一摄影标准化和 24 集评测尚未验收。
 
 [交接文档](seev2/HANDOFF.md) · [参考图来源索引](seev2/references.csv.gz) · [复算结果](seev2/audit.json) · [Qwen Content 预标注](work/content/README.md) · [历史构建说明](docs/legacy-20261215.md)
