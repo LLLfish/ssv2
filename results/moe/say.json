@@ -1,0 +1,14 @@
+{
+  "artifact": "results/moe/say.pt",
+  "sha256": "1da5886071b7d2184dafbb4f0b9ef1758302877b619cd51bd129e776c9033a2d",
+  "texts": 422,
+  "pairs": 50,
+  "w_norm": 0.3119027614593506,
+  "backbone": {
+    "model_name": "MoEViE-H14-448",
+    "weights_sha256": "facebook/MoEViE-H14-448@9c5a613df3855620dd3ac9c1eeef3de65962d90a",
+    "image_size": 448,
+    "feature_dim": 1024,
+    "text_context_length": 144
+  }
+}

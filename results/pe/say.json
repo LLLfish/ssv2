@@ -1,0 +1,14 @@
+{
+  "artifact": "results/pe/say.pt",
+  "sha256": "5c2bd464b923599921447ad19f0e0136960bd92fb1fcabf4d8af2532f7805393",
+  "texts": 422,
+  "pairs": 50,
+  "w_norm": 0.313560426235199,
+  "backbone": {
+    "model_name": "PE-Core-G14-448",
+    "weights_sha256": "516a20fb30394cc8080344c32d7e49e0e575cf2c6d141977207bf94b3bec192f",
+    "image_size": 448,
+    "feature_dim": 1280,
+    "text_context_length": 72
+  }
+}

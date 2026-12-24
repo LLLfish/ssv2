@@ -1,0 +1,83 @@
+{
+  "grid_sha256": "03f23472a4a7922e7c6ed993e31554bf3645156f4714acb25985ead813cd2ed5",
+  "published_grid_sha256": "b7f96ae8bd033f63457d939b17d57bc2185fba0a8f0f484df22751dccf05d9ab",
+  "published_precache_sha256": "77d662b79f12591e804c2ffd526ce28007335a3da5af78f494d027f4efe69a71",
+  "pools": {
+    "format": 291,
+    "fit": 7367,
+    "val": 2530,
+    "types": 3584
+  },
+  "val_codec": {
+    "JPEG": 1255,
+    "PNG": 1255
+  },
+  "selected_val_missing_in_precache": {
+    "Wikimedia": 468,
+    "PASCALRAW": 65
+  },
+  "cache": {
+    "types": 3410,
+    "fit": 6233,
+    "val": 1977
+  },
+  "scene_candidates": 79,
+  "missing_license": 942,
+  "reviews": {
+    "types": {
+      "rows": 3410,
+      "primary": 0,
+      "accepted": 0
+    },
+    "topics": {
+      "rows": 220,
+      "primary": 0,
+      "accepted": 0
+    }
+  },
+  "backbones": {
+    "pe": {
+      "say_sha256": "5c2bd464b923599921447ad19f0e0136960bd92fb1fcabf4d8af2532f7805393",
+      "format_sha256": "69fd1431a174401658599cca48019489d81348d7a0f69123914775a7e5470713",
+      "features_sha256": "03c8c16045f596bf475a558d1fbc411458da6c410f1a106829ed57028b5755e3",
+      "rms": [
+        0.006454798037773285,
+        0.0011741142346815322
+      ],
+      "incremental": true,
+      "lambda_multiplier": 0.08,
+      "max_abs_rebuilt_direction": 0.0,
+      "max_abs_vs_stored_say_w": 2.2351741790771484e-08,
+      "caches": [
+        "precache16",
+        "cross16",
+        "history",
+        "format4",
+        "delta8"
+      ],
+      "holdout_rows": 10640
+    },
+    "moe": {
+      "say_sha256": "1da5886071b7d2184dafbb4f0b9ef1758302877b619cd51bd129e776c9033a2d",
+      "format_sha256": "962d58c8e428e26c1d680950b9276263527cc5a3220222dc65d027cacc01ecf5",
+      "features_sha256": "d8766b27c113de854d6d235228c1f3f1df14d13ce2d0a3c2ff5662351d6ccbff",
+      "rms": [
+        0.004132129089230347,
+        0.0006487367339041598
+      ],
+      "incremental": false,
+      "lambda_multiplier": 0.08,
+      "max_abs_rebuilt_direction": 0.0,
+      "max_abs_vs_stored_say_w": 1.1175870895385742e-08,
+      "caches": [
+        "precache16",
+        "cross16",
+        "history",
+        "format4",
+        "delta8",
+        "eight"
+      ],
+      "holdout_rows": 10640
+    }
+  }
+}

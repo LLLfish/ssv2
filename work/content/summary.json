@@ -1,0 +1,111 @@
+{
+  "model": "qwen4-35b-a3b-compact",
+  "accepted": false,
+  "topics": [
+    "buildings and streets",
+    "natural landscapes",
+    "plants",
+    "vehicles",
+    "indoor scenes",
+    "groups of people",
+    "sky and textures",
+    "portraits",
+    "animals",
+    "objects",
+    "food"
+  ],
+  "counts": {
+    "fit": {
+      "PNG": 2371,
+      "JPEG": 2371
+    },
+    "tune": {
+      "JPEG": 468,
+      "PNG": 468
+    },
+    "eval": {
+      "PNG": 468,
+      "JPEG": 468
+    }
+  },
+  "fit": {
+    "buildings and streets": {
+      "JPEG": 348,
+      "PNG": 516
+    },
+    "natural landscapes": {
+      "JPEG": 1044
+    },
+    "plants": {
+      "PNG": 297,
+      "JPEG": 118
+    },
+    "vehicles": {
+      "PNG": 221,
+      "JPEG": 30
+    },
+    "indoor scenes": {
+      "PNG": 174,
+      "JPEG": 309
+    },
+    "groups of people": {
+      "JPEG": 36,
+      "PNG": 120
+    },
+    "sky and textures": {
+      "JPEG": 65,
+      "PNG": 215
+    },
+    "portraits": {
+      "PNG": 259,
+      "JPEG": 98
+    },
+    "animals": {
+      "PNG": 223,
+      "JPEG": 162
+    },
+    "objects": {
+      "PNG": 254,
+      "JPEG": 124
+    },
+    "food": {
+      "PNG": 92,
+      "JPEG": 37
+    }
+  },
+  "fit_targets": {
+    "buildings and streets": 774,
+    "natural landscapes": 677,
+    "plants": 531,
+    "vehicles": 504,
+    "indoor scenes": 393,
+    "groups of people": 382,
+    "sky and textures": 356,
+    "portraits": 301,
+    "animals": 295,
+    "objects": 288,
+    "food": 241
+  },
+  "snapshot": 9424,
+  "plan": 6614,
+  "needs_review": 5400,
+  "ambiguous": 69,
+  "dark": 1189,
+  "selected_needs_review": 3493,
+  "selected_cached": 5903,
+  "selected_val_outside_photo2510": 20,
+  "jsonl_sha256": "ffae26c806083c335d3572da1c155f5e972f1721a4fe3b6fdec4180c7153cea5",
+  "source_sha256": {
+    "snapshot.jsonl": "4dfeaa03d18b7f6a5dc6d9d701889552b89f007bfdee12d33ce525bc0e4c9dd8",
+    "predictions.jsonl": "447cd18ba367f2da2105b28ca7fe0cc9e0b43cd903b4f87f003691c1b4b2d4c6",
+    "planA_auto.jsonl": "7493191052912473c0ffdc9c930d963596e0819370b2d1c130f3096ac743be70",
+    "review_queue.jsonl": "d1c755f2ff24288cce3edd29b87c60824ddaca4d8ba38f325ba156de4a673d37",
+    "ambiguous.jsonl": "748922ba5490ec5a3f6a57e79efa646cbfc21fa1e02ba5fd3aa08f00b60d89dd",
+    "status.json": "fef8efba68b8d8b48c280c811c97cc5f75feed5a7f53fffb981280ff8f02ae54",
+    "qc.json": "b5d2fb9ceaef50906b9f86e5f4c262fd074de45a560f13869abfbe5195c64f91",
+    "label.py": "7baa0e62ccc5aa2e5dfda341ada457c29ae863090a9424bc50bf1e954d0a8ea5",
+    "balance.py": "070867b94ad4d76ab5280eac3002235857c05a5c29feb5cfecd4043a0ea07cef",
+    "compact.py": "70180c3f0540aed6776503670546cfbfb02dec6445157a5bc6358d7bb48a0852",
+    "previews.py": "72408595d69c6a318ce5c78b860cd998816418a183b0fea90575c2311572fb99"
+  }
+}

@@ -1,50 +1,30 @@
-# SaySee v2 reconstruction, 2026-12-15
+# SSv2 · Say v2 与 See Format
 
-Run from the repository root after activating your environment.
-The sibling saysee-reproduction directory contains the historical snapshot.
-Appendix A prompts are in src/saysee/prompts.py and results/prompts.json.
-Bicubic short-side enlargement uses nearest integer dimensions and preserves aspect ratio.
-The PE vendor checkout is a clean local clone of revision 3e352cca660658d4b5c90f42a7808b11469e4c66.
+**当前版本支持 PE 和 MoE 的 Say v2 评分、八来源 Format 校正与独立留出回放。** Type、Content、统一摄影标准化和 24 集评测尚未验收。
 
-## Runbook
+[交接文档](seev2/HANDOFF.md) · [参考图来源索引](seev2/references.csv.gz) · [复算结果](seev2/audit.json) · [Qwen Content 预标注](work/content/README.md) · [历史构建说明](docs/legacy-20261215.md)
 
-    source env.sh
-    python check_v2.py
-    python -m unittest g14.pe_g14.test_format_refs
-    screen -ls
-    tail -n 8 logs/v2.log
+## 无图快速验证
 
-The two CPU text builds use g14.pe_g14.saysee_g14 and g14.moevie.saysee_moevie
-with build-say --device cpu --output results/{pe,moe}/say.pt respectively.
-Their exit codes are logs/pe2.status and logs/moe.status.
-The original pe.status records a failed source check before the clean clone.
-Run python rebuild.py prepare before creating a new delta cache.
-The current queue (bash queue.sh) holds logs/v2.lock and starts replay on CPU.
-It then waits for GPU memory, re-encodes only changed small images and scores again.
-See logs/queue.status for the completion code. An interrupted queue can be resumed
-with the same shell script when no other instance is active.
+在仓库根目录运行。示例和评分只需 Python 与 NumPy，无需 GPU 或骨干权重。
 
-## Result interpretation
+```powershell
+python seev2/score.py --model pe
+python seev2/score.py --model moe
+python -m unittest seev2.test_score
+```
 
-results/{pe,moe}/legacy_refs_replay.json uses original visual embeddings.
-legacy_refs_bicubic.json replaces only images with short side under 448.
-old_say and say use the same input features in each file. see also changes temperature
-selection vs old published local results. format, type and content are single-family ablations.
-held_rms uses raw units relative to the reference condition before and after correction.
-The old 160 fit format originals are split 106/54, refitted on 160, evaluated on 80.
-Type and content use half the old val rows for temperature and half for holdout.
-This is source-matched diagnostic replay only. Full Appendix B requires new references,
-including RAW and mobile sources, Hypersim, ScreenSpot and DocLayNet, independent deduplication
-and a fresh feature extraction. Never publish legacy-pool results as full v2 replication.
+示例各打印三行 `say,format_offset,say_format`。最后一列等于前两列之差，数值越大越偏向生成图。已有官方五裁剪均值特征时，给评分命令添加 `--features input.npy --out scores.csv`。输入维度分别为 PE 1,280、MoE 1,024。
 
-## Reference requirements
+## 2026-12-24 验收快照
 
-Run python audit_refs.py work/manifests to compare the current pool with Tables S2-S3.
-results/reference_inventory.json is the initial audit. The 240 existing originals come
-from Wikimedia Commons. Their 31,920 variants are retained for controlled replay only.
-Use a separate directory for any new pool. Each row must give path, ref_id, family,
-condition, split (fit/val), and source. All 133 format rows for a given original share one
-split and path. The strict 211 fit originals imply 140 prototype / 71 tuning, refitted
-on 211. The other 80 are for held-out reporting only. Type and content holdouts are split
-in half separately. Check RAW handling, source quotas, original image IDs, duplicate
-clusters, shared photo pool and blind test separation before declaring protocol parity.
+| 骨干 | Format 校正前 RMS | 校正后 RMS |
+|---|---:|---:|
+| PE-Core-G14-448 | 0.0064547980 | 0.0011741142 |
+| MoEViE-H14-448 | 0.0041321291 | 0.0006487367 |
+
+- `results/{pe,moe}/say.pt` 为文本方向与嵌入，`work/r16/*-eight.pt` 为对应联合权重。`seev2/*.npz` 为便携评分参数。
+- [Content A 清单](work/content/qwen_content.jsonl.gz) 包含 9,424 条 Qwen 机器预标注，按原图 SHA-256 关联来源。自动方案选入 6,614 张，尚待人工复核。参见[字段和统计](work/content/README.md)。
+- `work/r16/*.jsonl.gz` 保留原始行序，以图像哈希代替本机路径。291 张底图各有 133 条件，共 38,703 行，其中 211 张用于估计和调温，80 张独立留出。RMS 衡量条件平均分数偏移。
+- 原图、骨干权重与大型缓存均单独保管。回放使用 `python seev2/score.py --model pe --replay --archive packs/core.zip`，第二个骨干改用 `--model moe`。
+- 历史构建脚本可通过 `SSV2_DATA_ROOT`、`PE_DDA_ROOT`、`PE_G14_WEIGHTS`、`MOEVIE_REPO`、`MOEVIE_CKPT` 指定资源。默认从仓库相对目录查找，按需设置环境变量。

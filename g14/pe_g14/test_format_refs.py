@@ -30,8 +30,13 @@ class FormatReferences(unittest.TestCase):
         torch.set_num_threads(2)
 
     def test_loader_reads_format_condition(self) -> None:
-        photo = (Path(__file__).resolve().parents[2] / "work/manifests/ref_format_hires.jsonl")
-        src = read_jsonl(photo)[0]
+        # Keep codec coverage independent of the server's reference collection.
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        photo = Path(folder.name) / "fixture.png"
+        pixels = np.random.default_rng(20261224).integers(0, 256, (576, 768, 3), dtype=np.uint8)
+        Image.fromarray(pixels).save(photo)
+        src = {"path": str(photo), "family": "format"}
         original = {"path": src["path"]}
         conditions = ("native_png", "1024_png", "448_jpeg50", "1024_webp80", "448_jpeg45")
         rows = [original, *[{**src, "condition": condition} for condition in conditions],

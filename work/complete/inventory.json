@@ -1,0 +1,267 @@
+{
+  "format": {
+    "HDR+": {
+      "target": 78,
+      "available": 78,
+      "counts": {
+        "PNG": 78
+      }
+    },
+    "FiveK": {
+      "target": 59,
+      "available": 59,
+      "counts": {
+        "PNG": 59
+      }
+    },
+    "Wikimedia": {
+      "target": 56,
+      "available": 56,
+      "counts": {
+        "JPEG": 56
+      }
+    },
+    "DIV2K": {
+      "target": 10,
+      "available": 10,
+      "counts": {
+        "PNG": 10
+      }
+    },
+    "LSDIR": {
+      "target": 15,
+      "available": 15,
+      "counts": {
+        "PNG": 15
+      }
+    },
+    "FODB": {
+      "target": 11,
+      "available": 11,
+      "counts": {
+        "JPEG": 11
+      }
+    },
+    "Cube++": {
+      "target": 36,
+      "available": 36,
+      "counts": {
+        "PNG": 36
+      }
+    },
+    "PASCALRAW": {
+      "target": 26,
+      "available": 26,
+      "counts": {
+        "PNG": 26
+      }
+    }
+  },
+  "fit": {
+    "HDR+": {
+      "target": 2793,
+      "available": 2793,
+      "counts": {
+        "PNG": 981,
+        "JPEG": 1812
+      }
+    },
+    "FiveK": {
+      "target": 1468,
+      "available": 1468,
+      "counts": {
+        "PNG": 1468
+      }
+    },
+    "Wikimedia": {
+      "target": 2624,
+      "available": 267,
+      "counts": {
+        "JPEG": 267
+      }
+    },
+    "Cube++": {
+      "target": 865,
+      "available": 865,
+      "counts": {
+        "PNG": 865
+      }
+    },
+    "PASCALRAW": {
+      "target": 649,
+      "available": 649,
+      "counts": {
+        "PNG": 649
+      }
+    },
+    "LSDIR": {
+      "target": 637,
+      "available": 637,
+      "counts": {
+        "PNG": 637
+      }
+    },
+    "DIV2K": {
+      "target": 262,
+      "available": 262,
+      "counts": {
+        "PNG": 262
+      }
+    },
+    "FODB": {
+      "target": 426,
+      "available": 426,
+      "counts": {
+        "JPEG": 426
+      }
+    }
+  },
+  "val": {
+    "HDR+": {
+      "target": 263,
+      "available": 263,
+      "counts": {
+        "JPEG": 82,
+        "PNG": 181
+      }
+    },
+    "FiveK": {
+      "target": 275,
+      "available": 275,
+      "counts": {
+        "PNG": 275
+      }
+    },
+    "Wikimedia": {
+      "target": 521,
+      "available": 541,
+      "counts": {
+        "JPEG": 541
+      }
+    },
+    "Cube++": {
+      "target": 167,
+      "available": 167,
+      "counts": {
+        "PNG": 167
+      }
+    },
+    "PASCALRAW": {
+      "target": 121,
+      "available": 121,
+      "counts": {
+        "PNG": 121
+      }
+    },
+    "LSDIR": {
+      "target": 98,
+      "available": 98,
+      "counts": {
+        "PNG": 98
+      }
+    },
+    "DIV2K": {
+      "target": 42,
+      "available": 42,
+      "counts": {
+        "PNG": 42
+      }
+    },
+    "FODB": {
+      "target": 21,
+      "available": 21,
+      "counts": {
+        "JPEG": 21
+      }
+    },
+    "VISION": {
+      "target": 631,
+      "available": 631,
+      "counts": {
+        "JPEG": 631
+      }
+    },
+    "raw.pixls.us": {
+      "target": 371,
+      "available": 371,
+      "counts": {
+        "PNG": 371
+      }
+    }
+  },
+  "types": {
+    "NGA": {
+      "target": 896,
+      "available": 896,
+      "counts": {
+        "JPEG": 896
+      }
+    },
+    "Met": {
+      "target": 365,
+      "available": 365,
+      "counts": {
+        "JPEG": 365
+      }
+    },
+    "ArtBench_candidates": {
+      "target": 249,
+      "available": 249,
+      "counts": {
+        "JPEG": 249
+      }
+    },
+    "WikiPainting": {
+      "target": 46,
+      "available": 19,
+      "counts": {
+        "JPEG": 19
+      }
+    },
+    "WikiIllustration": {
+      "target": 360,
+      "available": 144,
+      "counts": {
+        "JPEG": 128,
+        "PNG": 16
+      }
+    },
+    "WikiRender": {
+      "target": 67,
+      "available": 67,
+      "counts": {
+        "JPEG": 67
+      }
+    },
+    "WikiDocument": {
+      "target": 38,
+      "available": 38,
+      "counts": {
+        "JPEG": 38
+      }
+    },
+    "Hypersim": {
+      "target": 600,
+      "available": 600,
+      "counts": {
+        "JPEG": 600
+      }
+    },
+    "ScreenSpot": {
+      "target": 592,
+      "available": 606,
+      "counts": {
+        "JPEG": 606
+      }
+    },
+    "DocLayNet": {
+      "target": 600,
+      "available": 600,
+      "counts": {
+        "JPEG": 600
+      }
+    }
+  },
+  "issues": [],
+  "time": "2026-12-18T00:42:57.985711+08:00"
+}
